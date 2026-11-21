@@ -1,0 +1,528 @@
+/* SPDX-License-Identifier: MIT
+ * Text and mode-selection behaviors for the Sofle's mnemonic math pages.
+ * Included after the layer IDs in sofle_choc_pro.keymap. Physical key positions
+ * stay in the keymap; these macros own only emitted text and mode transitions.
+ */
+/ {
+  behaviors {
+    // ZMK v0.3 supports explicit OFF without briefly activating an inactive layer.
+    math_off: math_off {
+      compatible = "zmk,behavior-toggle-layer";
+      #binding-cells = <1>;
+      toggle-mode = "off";
+    };
+  };
+
+  // Plain HID keystroke macros; usable in any application and on both operating systems.
+  macros {
+    // Disable the other mode and any temporary alternate page before toggling.
+    // This makes either thumb chord usable from BASE, GREEK or LATEX, and keeps
+    // a released alternate key from leaving a hidden math layer behind.
+    math_greek: math_greek {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+      bindings = <&math_off GREEK_ALT &math_off LATEX_ALT &math_off LATEX &tog GREEK>;
+    };
+
+    math_latex: math_latex {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+      bindings = <&math_off GREEK_ALT &math_off LATEX_ALT &math_off GREEK &tog LATEX>;
+    };
+
+    lx_quad: lx_quad {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp Q &kp U &kp A &kp D>;
+    };
+
+    lx_omega: lx_omega {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp O &kp M &kp E &kp G &kp A>;
+    };
+
+    lx_epsilon: lx_epsilon {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp E &kp P &kp S &kp I &kp L &kp O &kp N>;
+    };
+
+    lx_sqrt: lx_sqrt {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp S &kp Q &kp R &kp T &kp LBRC &kp RBRC &kp LEFT>;
+    };
+
+    lx_theta: lx_theta {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp T &kp H &kp E &kp T &kp A>;
+    };
+
+    lx_psi: lx_psi {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp P &kp S &kp I>;
+    };
+
+    lx_infty: lx_infty {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp I &kp N &kp F &kp T &kp Y>;
+    };
+
+    lx_integral: lx_integral {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp I &kp N &kp T &kp LS(MINUS) &kp LBRC &kp RBRC &kp CARET &kp LBRC &kp RBRC &kp LEFT &kp LEFT &kp LEFT &kp LEFT>;
+    };
+
+    lx_bigomega: lx_bigomega {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp LS(O) &kp M &kp E &kp G &kp A>;
+    };
+
+    lx_partial: lx_partial {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp P &kp A &kp R &kp T &kp I &kp A &kp L>;
+    };
+
+    lx_alpha: lx_alpha {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp A &kp L &kp P &kp H &kp A>;
+    };
+
+    lx_sum: lx_sum {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp S &kp U &kp M &kp LS(MINUS) &kp LBRC &kp RBRC &kp CARET &kp LBRC &kp RBRC &kp LEFT &kp LEFT &kp LEFT &kp LEFT>;
+    };
+
+    lx_delta: lx_delta {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp D &kp E &kp L &kp T &kp A>;
+    };
+
+    lx_frac: lx_frac {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp F &kp R &kp A &kp C &kp LBRC &kp RBRC &kp LBRC &kp RBRC &kp LEFT &kp LEFT &kp LEFT>;
+    };
+
+    lx_gamma: lx_gamma {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp G &kp A &kp M &kp M &kp A>;
+    };
+
+    lx_hbar: lx_hbar {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp H &kp B &kp A &kp R>;
+    };
+
+    lx_approx: lx_approx {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp A &kp P &kp P &kp R &kp O &kp X>;
+    };
+
+    lx_kappa: lx_kappa {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp K &kp A &kp P &kp P &kp A>;
+    };
+
+    lx_lambda: lx_lambda {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp L &kp A &kp M &kp B &kp D &kp A>;
+    };
+
+    lx_zeta: lx_zeta {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp Z &kp E &kp T &kp A>;
+    };
+
+    lx_times: lx_times {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp T &kp I &kp M &kp E &kp S>;
+    };
+
+    lx_cdot: lx_cdot {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp C &kp D &kp O &kp T>;
+    };
+
+    lx_vec: lx_vec {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp V &kp E &kp C &kp LBRC &kp RBRC &kp LEFT>;
+    };
+
+    lx_beta: lx_beta {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp B &kp E &kp T &kp A>;
+    };
+
+    lx_nabla: lx_nabla {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp N &kp A &kp B &kp L &kp A>;
+    };
+
+    lx_mu: lx_mu {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp M &kp U>;
+    };
+
+    lx_sigma: lx_sigma {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp S &kp I &kp G &kp M &kp A>;
+    };
+
+    lx_bigdelta: lx_bigdelta {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp LS(D) &kp E &kp L &kp T &kp A>;
+    };
+
+    lx_phi: lx_phi {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp P &kp H &kp I>;
+    };
+
+    lx_pi: lx_pi {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp P &kp I>;
+    };
+
+    lx_neg: lx_neg {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp N &kp E &kp G>;
+    };
+
+    lx_equiv: lx_equiv {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp E &kp Q &kp U &kp I &kp V>;
+    };
+
+    lx_subseteq: lx_subseteq {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp S &kp U &kp B &kp S &kp E &kp T &kp E &kp Q>;
+    };
+
+    lx_leq: lx_leq {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp L &kp E &kp Q>;
+    };
+
+    lx_geq: lx_geq {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp G &kp E &kp Q>;
+    };
+
+    lx_land: lx_land {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp L &kp A &kp N &kp D>;
+    };
+
+    lx_lor: lx_lor {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp L &kp O &kp R>;
+    };
+
+    lx_cup: lx_cup {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp C &kp U &kp P>;
+    };
+
+    lx_cap: lx_cap {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp C &kp A &kp P>;
+    };
+
+    lx_notin: lx_notin {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp N &kp O &kp T &kp I &kp N>;
+    };
+
+    lx_doublearrow: lx_doublearrow {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp LS(R) &kp I &kp G &kp H &kp T &kp A &kp R &kp R &kp O &kp W>;
+    };
+
+    lx_rightarrow: lx_rightarrow {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp R &kp I &kp G &kp H &kp T &kp A &kp R &kp R &kp O &kp W>;
+    };
+
+    lx_bot: lx_bot {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp B &kp O &kp T>;
+    };
+
+    lx_top: lx_top {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp T &kp O &kp P>;
+    };
+
+    lx_iff: lx_iff {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp I &kp F &kp F>;
+    };
+
+    lx_hat: lx_hat {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp H &kp A &kp T &kp LBRC &kp RBRC &kp LEFT>;
+    };
+
+    lx_overline: lx_overline {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp O &kp V &kp E &kp R &kp L &kp I &kp N &kp E &kp LBRC &kp RBRC &kp LEFT>;
+    };
+
+    lx_langle: lx_langle {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp L &kp A &kp N &kp G &kp L &kp E>;
+    };
+
+    lx_rangle: lx_rangle {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp R &kp A &kp N &kp G &kp L &kp E>;
+    };
+
+    lx_eta: lx_eta {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp E &kp T &kp A>;
+    };
+
+    lx_iota: lx_iota {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp I &kp O &kp T &kp A>;
+    };
+
+    lx_nu: lx_nu {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp N &kp U>;
+    };
+
+    lx_xi: lx_xi {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp X &kp I>;
+    };
+
+    lx_rho: lx_rho {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp R &kp H &kp O>;
+    };
+
+    lx_tau: lx_tau {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp T &kp A &kp U>;
+    };
+
+    lx_upsilon: lx_upsilon {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp U &kp P &kp S &kp I &kp L &kp O &kp N>;
+    };
+
+    lx_chi: lx_chi {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp C &kp H &kp I>;
+    };
+
+    lx_varepsilon: lx_varepsilon {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp V &kp A &kp R &kp E &kp P &kp S &kp I &kp L &kp O &kp N>;
+    };
+
+    lx_varphi: lx_varphi {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp BSLH &kp V &kp A &kp R &kp P &kp H &kp I>;
+    };
+
+    // Emit both braces before moving left so typing starts inside the argument.
+    // Match the existing template timing for ordered output over Bluetooth.
+    lx_subscript: lx_subscript {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp LS(MINUS) &kp LBRC &kp RBRC &kp LEFT>;
+    };
+
+    lx_superscript: lx_superscript {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <35>;
+      tap-ms = <35>;
+      bindings = <&kp CARET &kp LBRC &kp RBRC &kp LEFT>;
+    };
+  };
+
+};

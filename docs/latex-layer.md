@@ -1,66 +1,77 @@
-# Greek and LaTeX layers | Sofle Choc Pro BT
+# Sticky Greek and LaTeX layers | Sofle Choc Pro BT
 
-This is a **ZMK firmware keymap**, not an app plugin. Key combinations type literal LaTeX source in any focused application on Linux or macOS; LaTeX rendering still depends on the host app. The **left keyboard display** shows the live highest active layer **immediately above its large most-recent-key readout**, including while no HID key is emitted by a layer toggle.
+These ZMK layers type literal LaTeX source in the focused application. Greek commands such as `\alpha` remain text until the application renders them.
 
-## Usage
+## Select a mode, then release your thumbs
 
-- **Toggle GREEK on/off:** hold the left thumb **LOWER**, tap the right thumb **SPACE**, release. Repeat the chord to return to normal typing.
-- **LATEX templates/operators:** while GREEK is on, **hold RAISE** (right thumb); release it to return to GREEK. The display changes between `GREEK` and `LATEX`.
-- **Backslash:** on either math page press the ordinary physical **/** key for a literal ``\`` (the key at the far right of the bottom letter row). Outside these pages, the original **LOWER + /** also produces backslash.
-- GREEK keeps the ordinary digit row. LATEX uses **1–6** for extra operators/constants; **7–0** remain digits. Whitespace, modifiers and encoder controls retain their original bindings. Toggle GREEK off for ordinary RAISE navigation and Latin-letter variables.
+| Shortcut | Result |
+| --- | --- |
+| **LOWER + SPACE** | Toggle **GREEK**, switching LATEX off |
+| **LOWER + ENTER** | Toggle **LATEX**, switching GREEK off |
+| Repeat the active mode's shortcut | Return to **QWERTY** |
+| **Shift + key** within either math mode | Use that mode's alternate command below |
 
-The two existing math layers are repurposed, keeping **six layers total**: base, LOWER, RAISE, ADJUST, GREEK and LATEX. This preserves the familiar toggle/hold gestures while grouping Greek commands separately from templates and operators. Both pages type **LaTeX source**, not Unicode Greek characters. Existing saved Studio mappings can override the compiled keymap; these changes do not erase saved settings.
+Hold LOWER, tap the other thumb key, then release both. The selected math mode stays active until you change it. Either shortcut works directly from QWERTY or the other math mode. **RAISE is not required to select or keep LATEX active.** It retains its original navigation behavior outside math modes.
 
-## GREEK page
+The display shows `GREEK` or `LATEX` once, above the latest key. While a math Shift key is held, it shows `GREEK +` or `LATEX +`; releasing Shift returns to the same selected mode.
 
-| Key | LaTeX | Key | LaTeX |
-| --- | --- | --- | --- |
-| A | `\alpha` | N | `\nu` |
-| B | `\beta` | O | `\Omega` |
-| C | `\chi` | P | `\pi` |
-| D | `\delta` | Q | `\theta` |
-| E | `\epsilon` | R | `\rho` |
-| F | `\phi` | S | `\sigma` |
-| G | `\gamma` | T | `\tau` |
-| H | `\eta` | U | `\upsilon` |
-| I | `\iota` | V | `\varphi` |
-| J | `\varepsilon` | W | `\omega` |
-| K | `\kappa` | X | `\xi` |
-| L | `\lambda` | Y | `\psi` |
-| M | `\mu` | Z | `\zeta` |
-| ; | `_{}` | ' | `^{}` |
+## Mnemonic map
 
-O retains uppercase `\Omega`; W produces lowercase `\omega`. J and V provide variant epsilon and phi.
+Each letter-based command uses the **first letter of its name**, or the **second letter when the first is occupied**. Collisions that need another slot use Shift with one of those same two letters. For example, R is `\rightarrow`, Shift+R is `\Rightarrow`, H is p**h**i on GREEK, and U is s**u**bseteq on LATEX. Q is `\quad` on LATEX; it is an ordinary q on GREEK.
 
-## LATEX page (hold RAISE while GREEK is on)
+In this table, **— means the same output as without Shift**. A plain letter means ordinary typing. Shift selects alternate math commands in these modes; it does not capitalize ordinary letters or type shifted digit punctuation. Outside math modes, Shift works normally.
 
-| Key | LaTeX | Key | LaTeX |
-| --- | --- | --- | --- |
-| A | `\approx` | N | `\nabla` |
-| B | `\bot` | O | `\Omega` |
-| C | `\cdot` | P | `\partial` |
-| D | `\Delta` | Q | `\quad` |
-| E | `\equiv` | R | `\sqrt{}` |
-| F | `\frac{}{}` | S | `\sum_{}^{}` |
-| G | `\geq` | T | `\top` |
-| H | `\hat{}` | U | `\infty` |
-| I | `\int_{}^{}` | V | `\vec{}` |
-| J | `\land` | W | `\overline{}` |
-| K | `\lor` | X | `\times` |
-| L | `\leq` | Y | `\iff` |
-| M | `\neg` | Z | `\notin` |
-| 1 | `\rightarrow` | 2 | `\Rightarrow` |
-| 3 | `\subseteq` | 4 | `\cup` |
-| 5 | `\cap` | 6 | `\hbar` |
-| , | `\langle` | . | `\rangle` |
-| ; | `_{}` | ' | `^{}` |
-| / | `\` | | |
+| Key | GREEK | Shift + key | LATEX | Shift + key |
+| --- | --- | --- | --- | --- |
+| A | `\alpha` | — | `\approx` | `\land` |
+| B | `\beta` | — | `\bot` | — |
+| C | `\chi` | — | `\cdot` | `\cap` |
+| D | `\delta` | `\Delta` | `d` | — |
+| E | `\epsilon` | `\eta` | `\equiv` | — |
+| F | `f` | — | `\frac{}{}` | `\iff` |
+| G | `\gamma` | — | `\geq` | — |
+| H | `\phi` | — | `\hat{}` | `\hbar` |
+| I | `\iota` | — | `\int_{}^{}` | `\infty` |
+| J | `j` | — | `j` | — |
+| K | `\kappa` | — | `k` | — |
+| L | `\lambda` | — | `\leq` | `\lor` |
+| M | `\mu` | — | `m` | — |
+| N | `\nu` | — | `\neg` | `\nabla` |
+| O | `\omega` | `\Omega` | `\overline{}` | `\notin` |
+| P | `\pi` | `\psi` | `\partial` | — |
+| Q | `q` | — | `\quad` | — |
+| R | `\rho` | — | `\rightarrow` | `\Rightarrow` |
+| S | `\sigma` | — | `\sum_{}^{}` | `\sqrt{}` |
+| T | `\theta` | `\tau` | `\times` | `\top` |
+| U | `\upsilon` | — | `\subseteq` | `\cup` |
+| V | `\varepsilon` | `\varphi` | `\vec{}` | — |
+| W | `w` | — | `w` | — |
+| X | `\xi` | — | `x` | — |
+| Y | `y` | — | `y` | — |
+| Z | `\zeta` | — | `z` | — |
 
-Every letter has an explicit LATEX binding so it cannot accidentally fall through to a Greek command. Unlisted non-letter positions pass through to GREEK and then the underlying layers. Common templates keep mnemonic positions: **F**raction, square **R**oot, **S**um, **I**ntegral and **V**ector. All previously available commands remain accessible.
+## Punctuation and templates
 
-Templates place the caret inside the argument: `_{|}`, `^{|}`, `\hat{|}`, `\overline{|}`, `\frac{|}{}`, `\sqrt{|}`, `\int_{|}^{}`, `\sum_{|}^{}` and `\vec{|}`. The vertical bar in these examples represents the insertion point, not a typed character. Semicolon and quote retain normal punctuation outside the math pages; LATEX inherits both templates from GREEK.
+| Key | GREEK | LATEX |
+| --- | --- | --- |
+| `;` | `_{|}` | `_{|}` |
+| `'` | `^{|}` | `^{|}` |
+| `/` | `\` | `\` |
+| `,` | `,` | `\langle` |
+| `.` | `.` | `\rangle` |
+| `0–9` | Ordinary digits | Ordinary digits |
 
-**Mathematical syntax note:** LaTeX control words such as `\sigma` must be separated from following letters by a space or braces. Neither the keyboard nor the display interprets formulas or inserts automatic delimiters. `\Rightarrow` (double arrow), `\rightarrow` (single arrow), `\equiv` and `\iff` are distinct.
+The vertical bar is the caret, not a typed character. Other templates place it inside the first argument: `\frac{|}{}`, `\sqrt{|}`, `\sum_{|}^{}`, `\int_{|}^{}`, `\hat{|}`, `\vec{|}` and `\overline{|}`. These still work when Shift is released before the macro finishes typing.
+
+Whitespace, backspace, modifier/encoder controls and the base typing map remain available. LOWER+ENTER and LOWER+SPACE are mode controls while LOWER is held. Return to QWERTY for normal capitalization and keyboard shortcuts. LaTeX control words followed by letters still need a separating space or braces; the firmware does not parse formulas.
+
+## Design and compatibility
+
+There are **eight layers total**: the original base, LOWER, RAISE and ADJUST layers, two independent math modes, and two temporary Shift-alternative pages. The mode selectors explicitly disable the other mode and both alternatives before toggling their target, preventing stacked or stranded math modes. No conditional layer ties LATEX to RAISE.
+
+The extra pages use the existing ZMK momentary-layer behavior instead of sending a host Shift modifier. This avoids uppercasing asynchronous text-macro output after a key is released. All commands from the previous math map remain reachable. Physical layout and mode bindings live in `config/sofle_choc_pro.keymap`; text macros and mode-selection behaviors live in `config/sofle_math.dtsi`.
+
+Saved Studio keymaps can override compiled mappings. This firmware update does not erase saved settings or establish which firmware is installed on the keyboard. If behavior differs from this map after flashing, check the displayed mode and saved Studio bindings before resetting anything.
 
 ## Display behavior
 
@@ -75,7 +86,7 @@ The Sofle left Sharp MIP display has three upright segments. The middle segment 
    - `sofle_choc_pro_right_blue_lilac_starfield.uf2`
 4. Keep a copy of your existing working firmware. Connect **only the left half** by a data USB cable, double-click its recessed reset switch, verify the bootloader drive, and copy **the left UF2** onto it.
 5. Repeat on the **right half** with **the right UF2**. Never swap halves or flash any `settings_reset` image.
-6. Test normal typing and both halves' connectivity, then LOWER+SPACE, backslash, GREEK K for `\kappa`, semicolon for `_{|}`, quote for `^{|}`, RAISE for LATEX templates/operators, and the single layer label over the key readout. Releasing RAISE must return to GREEK; repeating LOWER+SPACE must restore ordinary typing. Test both Linux and macOS HID keyboard layouts for punctuation.
+6. Check both halves, then LOWER+SPACE → GREEK, release all thumbs, and test K for `\kappa`. Use LOWER+ENTER → LATEX, release all thumbs, and test R for `\rightarrow`, Shift+R for `\Rightarrow`, and Q for `\quad`. Repeat LOWER+ENTER to return to QWERTY. Check `_{|}`, `^{|}`, the Shift alternatives, and the single layer title. Test punctuation on both Linux and macOS host layouts.
 
 The existing settings/flash storage and Bluetooth pairings are not intentionally modified by ordinary application UF2 flashing. The source build cannot prove which firmware is currently installed or that a physical flash succeeds. See `docs/sofle-full-gradient-starfield.md` for the existing display/lighting release and `docs/sofle-split-recovery.md` for split recovery.
 

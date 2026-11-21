@@ -144,6 +144,16 @@ int main(void) {
     test_layer_name = "";
     status_update(status_get(NULL)); advance(now + 1);
     assert(!memcmp(q_frame, framebuffer, sizeof(framebuffer)));
+    /* Temporary math alternatives keep their own single, unclipped caption. */
+    const char *math_alternates[] = {"GREEK +", "LATEX +"};
+    for (unsigned i = 0; i < 2; i++) {
+        memcpy(q_frame, framebuffer, sizeof(framebuffer));
+        test_layer_index = 6 + i; test_layer_name = math_alternates[i];
+        status_update(status_get(NULL)); advance(now + 1);
+        assert(!strcmp(layer_label(&widget.state), math_alternates[i]));
+        assert(key_segment_changed(q_frame));
+        assert_status_segment_unchanged(q_frame);
+    }
     puts("PASS: real LVGL key pixels, single layer title, live layer switching, Q/J, expiry, special keys, no idle refresh");
     return 0;
 }
