@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static checks for the Sofle's two-page, app-independent LaTeX layer."""
+"""Check the Sofle's Greek/LaTeX pages, literal macro output and caret placement."""
 from pathlib import Path
 import re
 
@@ -30,54 +30,116 @@ def key_rows(name: str) -> list[list[str]]:
     assert list(map(len, rows)) == [12, 12, 12, 14, 10], (name, rows)
     return rows
 
-primary = key_rows("latex_layer")
-operators = key_rows("latex_operator_layer")
+def macro_keys(name: str) -> list[str]:
+    """Read tap keycodes, including modifier expressions, with Bluetooth-safe timing."""
+    body = node(name)
+    match = re.search(r"\bbindings\s*=\s*<(.+?)>;", body, re.S)
+    assert match, name
+    assert "wait-ms = <35>;" in body and "tap-ms = <35>;" in body
+    return re.findall(r"&kp\s+([A-Z][A-Z0-9_]*(?:\([A-Z][A-Z0-9_]*\))?)", match.group(1))
+
+primary = key_rows("greek_layer")
+operators = key_rows("latex_layer")
+base = key_rows("default_layer")
+assert primary[2][8] == "&lx_kappa", "primary K must keep its kappa mapping"
 assert primary[3][12] == "&kp BSLH", "LaTeX slash position must type a literal backslash"
-assert "if-layers = <LATEX RAISE>;" in node("latex_ops_conditional")
-assert "then-layer = <LATEX_OPS>;" in node("latex_ops_conditional")
-assert '#define LATEX 4' in KEYMAP
-assert '#define LATEX_OPS 5' in KEYMAP
+assert "if-layers = <GREEK RAISE>;" in node("latex_conditional")
+assert "then-layer = <LATEX>;" in node("latex_conditional")
+assert '#define GREEK 4' in KEYMAP and '#define LATEX 5' in KEYMAP
+assert 'display-name = "GREEK";' in node("greek_layer")
+assert 'display-name = "LATEX";' in node("latex_layer")
+assert len(re.findall(r"\b\w+_layer\s*\{", node("keymap"))) == 6
+assert "&tog GREEK" in node("lower_layer")
+assert primary[4][5:7] == operators[4][5:7] == ["&trans", "&trans"]
+assert base[4][6] == "&mo RAISE", "hold/release must enter/leave the conditional LaTeX page"
 
 # ZMK generated symbols fold case in node names. Enforce unique identifiers.
 labels = re.findall(r"\b(lx_[A-Za-z]+):\s+\1\s+\{", KEYMAP)
 assert len(labels) >= 49, len(labels)
 assert len(labels) == len(set(name.lower() for name in labels)), "case-folded ZMK macro names collide"
+assert set(labels) == set(re.findall(r"&(lx_\w+)\b", node("keymap"))), "every macro must remain reachable"
 
-commands = {
-    "sigma", "Delta", "phi", "pi", "neg", "equiv", "subseteq", "leq", "geq",
-    "land", "lor", "cup", "cap", "notin", "Rightarrow", "rightarrow", "bot",
-    "top", "iff", "hat", "overline", "langle", "rangle",
+# Map every letter explicitly on both pages, independently of the source rows.
+# In particular, an unfilled LaTeX letter must not inherit a Greek macro.
+greek_letters = {
+    "A": "alpha", "B": "beta", "C": "chi", "D": "delta", "E": "epsilon",
+    "F": "phi", "G": "gamma", "H": "eta", "I": "iota", "J": "varepsilon",
+    "K": "kappa", "L": "lambda", "M": "mu", "N": "nu", "O": "Omega",
+    "P": "pi", "Q": "theta", "R": "rho", "S": "sigma", "T": "tau",
+    "U": "upsilon", "V": "varphi", "W": "omega", "X": "xi", "Y": "psi", "Z": "zeta",
 }
-# Verify every new macro emits exactly the intended US HID command characters.
+latex_letters = {
+    "A": "approx", "B": "bot", "C": "cdot", "D": "Delta", "E": "equiv",
+    "F": "frac", "G": "geq", "H": "hat", "I": "int", "J": "land",
+    "K": "lor", "L": "leq", "M": "neg", "N": "nabla", "O": "Omega",
+    "P": "partial", "Q": "quad", "R": "sqrt", "S": "sum", "T": "top",
+    "U": "infty", "V": "vec", "W": "overline", "X": "times", "Y": "iff", "Z": "notin",
+}
+macro_names = {"Delta": "bigdelta", "Omega": "bigomega", "Rightarrow": "doublearrow", "int": "integral"}
+letter_positions = {
+    binding[-1]: (row, col)
+    for row, bindings in enumerate(base)
+    for col, binding in enumerate(bindings)
+    if re.fullmatch(r"&kp [A-Z]", binding)
+}
+assert len(letter_positions) == len(greek_letters) == len(latex_letters) == 26
+for page, mapping in ((primary, greek_letters), (operators, latex_letters)):
+    for letter, command in mapping.items():
+        row, col = letter_positions[letter]
+        assert page[row][col] == "&lx_" + macro_names.get(command, command), (letter, command)
+
+extras = {
+    (0, 1): "rightarrow", (0, 2): "Rightarrow", (0, 3): "subseteq",
+    (0, 4): "cup", (0, 5): "cap", (0, 6): "hbar",
+    (3, 10): "langle", (3, 11): "rangle",
+}
+for (row, col), command in extras.items():
+    assert primary[row][col] == "&trans"
+    assert operators[row][col] == "&lx_" + macro_names.get(command, command)
+assert primary[0] == ["&trans"] * 12, "Greek mode keeps the ordinary number row"
+
+# Verify each bound command's US HID output, including existing argument templates.
+commands = set(greek_letters.values()) | set(latex_letters.values()) | set(extras.values())
+template_keys = {
+    "hat": ["LBRC", "RBRC", "LEFT"],
+    "overline": ["LBRC", "RBRC", "LEFT"],
+    "sqrt": ["LBRC", "RBRC", "LEFT"],
+    "vec": ["LBRC", "RBRC", "LEFT"],
+    "frac": ["LBRC", "RBRC", "LBRC", "RBRC"] + ["LEFT"] * 3,
+    "int": ["LS(MINUS)", "LBRC", "RBRC", "CARET", "LBRC", "RBRC"] + ["LEFT"] * 4,
+    "sum": ["LS(MINUS)", "LBRC", "RBRC", "CARET", "LBRC", "RBRC"] + ["LEFT"] * 4,
+}
 for command in commands:
-    label = {"Delta": "bigdelta", "Rightarrow": "doublearrow"}.get(command, command)
-    body = node("lx_" + label)
-    m = re.search(r"\bbindings\s*=\s*<(.+?)>;", body, re.S)
-    assert m, command
-    actual = re.findall(r"&kp\s+([A-Z][A-Z0-9_]*(?:\([A-Z]\))?)", m.group(1))
+    label = macro_names.get(command, command)
+    actual = macro_keys("lx_" + label)
     expected = ["BSLH"] + [c.upper() if c.islower() else f"LS({c})" for c in command]
-    if command in ("hat", "overline"):
-        expected += ["LBRC", "RBRC", "LEFT"]
+    expected += template_keys.get(command, [])
     assert actual == expected, (command, actual, expected)
-    assert "wait-ms = <35>;" in body and "tap-ms = <35>;" in body
 
-# Position-based operator page, physical QWERTY rows.
-expected = {
-    (1, 1): "rightarrow", (1, 2): "overline", (1, 3): "equiv",
-    (1, 4): "doublearrow", (1, 5): "top", (1, 6): "iff",
-    (1, 7): "subseteq", (1, 8): "notin", (1, 9): "omega", (1, 10): "pi",
-    (2, 1): "approx", (2, 2): "sigma", (2, 3): "bigdelta",
-    (2, 4): "phi", (2, 5): "geq", (2, 7): "land",
-    (2, 8): "lor", (2, 9): "leq",
-    (3, 3): "cup", (3, 4): "cap", (3, 5): "bot",
-    (3, 8): "neg", (3, 10): "langle", (3, 11): "rangle",
-}
-for (row, col), command in expected.items():
-    assert operators[row][col] == "&lx_" + command, (row, col, command)
+# Test physical punctuation bindings and their editor result, including the
+# insertion point within existing text. RAISE+Greek inherits these templates.
+for col, base_key, label, prefix_key, symbol in (
+    (10, "SEMI", "subscript", "LS(MINUS)", "_"),
+    (11, "SQT", "superscript", "CARET", "^"),
+):
+    assert base[2][col] == "&kp " + base_key
+    assert primary[2][col] == "&lx_" + label
+    assert operators[2][col] == "&trans"
+    keys = macro_keys("lx_" + label)
+    assert keys == [prefix_key, "LBRC", "RBRC", "LEFT"], (label, keys)
+    text, caret = "x+y", 1
+    characters = {"LS(MINUS)": "_", "CARET": "^", "LBRC": "{", "RBRC": "}"}
+    for key in keys:
+        if key == "LEFT":
+            caret -= 1
+        else:
+            text = text[:caret] + characters[key] + text[caret:]
+            caret += 1
+    assert text[:caret] + "|" + text[caret:] == "x" + symbol + "{|}+y"
 
 # The layer title must be rendered in the same canvas *above* the key glyph.
 assert 'text(canvas, 1, &lv_font_unscii_8, layer);' in DISPLAY
 assert 'text(canvas, key_top + (key_height - font->line_height) / 2, font, label);' in DISPLAY
 assert 'draw_key(shown_label);' in DISPLAY.split("static void status_update(", 1)[1]
 assert 'if (!strcmp(name, "latex")) { return "LATEX"; }' in DISPLAY
-print("LaTeX keymap and layer-over-key display checks passed.")
+print("Greek/LaTeX mappings, macro output, caret placement and layer-over-key checks passed.")

@@ -65,6 +65,16 @@ static bool key_segment_changed(const uint8_t *before) {
     }
     return false;
 }
+/* A layer-only change must leave the entire physical status segment unchanged.
+ * Comparing rendered pixels catches the old second title beside the battery. */
+static void assert_status_segment_unchanged(const uint8_t *before) {
+    for (int y = 0; y < 68; y++) {
+        for (int x = 0; x < 68; x++) {
+            int i = y * 160 + x;
+            assert(before[i] == framebuffer[i]);
+        }
+    }
+}
 int main(void) {
     lv_init();
     static lv_color_t drawbuf[160 * 68];
@@ -96,15 +106,17 @@ int main(void) {
     status_update(status_get(NULL)); advance(51);
     assert(!memcmp(q_frame, framebuffer, sizeof(framebuffer)));
     /* Layer change must repaint the title ABOVE the large key, with no HID event. */
-    test_layer_index = 4; test_layer_name = "latex";
+    test_layer_index = 4; test_layer_name = "GREEK";
     status_update(status_get(NULL)); advance(52);
+    assert(!strcmp(layer_label(&widget.state), "GREEK"));
+    assert(key_segment_changed(q_frame));
+    assert_status_segment_unchanged(q_frame);
+    memcpy(q_frame, framebuffer, sizeof(framebuffer));
+    test_layer_index = 5; test_layer_name = "latex";
+    status_update(status_get(NULL)); advance(53);
     assert(!strcmp(layer_label(&widget.state), "LATEX"));
     assert(key_segment_changed(q_frame));
-    memcpy(q_frame, framebuffer, sizeof(framebuffer));
-    test_layer_index = 5; test_layer_name = "LATEX OP";
-    status_update(status_get(NULL)); advance(53);
-    assert(!strcmp(layer_label(&widget.state), "LATEX OP"));
-    assert(key_segment_changed(q_frame));
+    assert_status_segment_unchanged(q_frame);
     test_layer_index = 0; test_layer_name = "default";
     status_update(status_get(NULL)); advance(54);
     key(0x0d, false); advance(1050); assert(key_pixels() > idle_pixels + 30);
@@ -122,6 +134,16 @@ int main(void) {
         key(specials[i], true); advance(now + 25); assert(key_pixels() > idle_pixels + 10);
         key(specials[i], false); advance(now + 1000);
     }
-    puts("PASS: real LVGL key and layer-title pixels, live layer switching, Q/J, expiry, special keys, no idle refresh");
+    /* The single title retains the old numeric fallback for unnamed layers. */
+    test_layer_index = 6; test_layer_name = "LAYER 6";
+    status_update(status_get(NULL)); advance(now + 1);
+    memcpy(q_frame, framebuffer, sizeof(framebuffer));
+    test_layer_name = NULL;
+    status_update(status_get(NULL)); advance(now + 1);
+    assert(!memcmp(q_frame, framebuffer, sizeof(framebuffer)));
+    test_layer_name = "";
+    status_update(status_get(NULL)); advance(now + 1);
+    assert(!memcmp(q_frame, framebuffer, sizeof(framebuffer)));
+    puts("PASS: real LVGL key pixels, single layer title, live layer switching, Q/J, expiry, special keys, no idle refresh");
     return 0;
 }

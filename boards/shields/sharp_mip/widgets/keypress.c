@@ -74,13 +74,7 @@ static void draw_status(void) {
 #if IS_ENABLED(CONFIG_SOFLE_SPLIT_REPAIR)
     text(canvas, 37, &lv_font_unscii_8, sofle_split_repair_status());
 #endif
-    char fallback[10];
-    snprintf(fallback, sizeof(fallback), "LAYER %u", s->layer_index);
-    const char *name = layer_label(s);
-    /* Bound custom Studio names to the available width without scrolling. */
-    char short_name[9];
-    snprintf(short_name, sizeof(short_name), "%.8s", name ? name : fallback);
-    text(canvas, 49, &lv_font_unscii_8, short_name);
+    /* The key canvas owns the layer title; status must not repeat it here. */
     rotate_canvas(canvas, w->cbuf);
 }
 
@@ -92,8 +86,11 @@ static void draw_key(const char *label) {
     lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
 
     char layer[9];
+    char fallback[10];
+    snprintf(fallback, sizeof(fallback), "LAYER %u", w->state.layer_index);
     const char *name = layer_label(&w->state);
-    snprintf(layer, sizeof(layer), "%.8s", name ? name : "QWERTY");
+    /* Preserve unnamed-layer feedback and bound custom Studio names to the width. */
+    snprintf(layer, sizeof(layer), "%.8s", name ? name : fallback);
     text(canvas, 1, &lv_font_unscii_8, layer);
 
     const int key_top = 12;

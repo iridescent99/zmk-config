@@ -31,7 +31,8 @@ The screen retains Keebart's portrait orientation (the driver framebuffer is
 160 x 68; its upright UI is 68 x 160). It shows:
 
 - Battery percentage/charging icon, `USB` or Bluetooth profile and state.
-- Active layer, obtained from ZMK rather than inferred from physical positions.
+- Active layer once, directly above the latest key rather than repeated in the
+  battery/connection segment; obtained from ZMK rather than physical positions.
 - Latest resolved key, with 48-, 26- or 16-pixel font chosen to fit its label.
 - Currently held CTRL, ALT, GUI and SHFT indicators. A modifier pressed by itself
   uses the full label `SHIFT`, `CTRL`, `ALT` or `GUI` in the large area.
@@ -39,8 +40,9 @@ The screen retains Keebart's portrait orientation (the driver framebuffer is
 The stock Sofle layers differ from the Piantor: its lower layer mixes numbers,
 symbols and function keys, while raise contains navigation and Bluetooth controls.
 Display-only aliases are `default` → `QWERTY`, `lower` → `NUM/SYM`,
-`raise` → `NAV`, `adjust` → `ADJUST`. Custom Studio names remain available,
-truncated to eight bytes to fit. The keymap and layer bindings are not renamed.
+`raise` → `NAV`, `adjust` → `ADJUST`, `latex` → `LATEX`. Custom Studio names remain
+available, truncated to eight bytes to fit; unnamed layers show `LAYER n`. The
+keymap and layer bindings are not renamed.
 
 A press replaces the single latest usage. Releasing that usage starts a
 1,000 ms timeout; releasing another key does not. The newest pressed key wins,
